@@ -1,0 +1,55 @@
+    <!-- Vista: Seguimiento de Órdenes en Producción -->
+    <div class="view" id="view-ordertracking">
+      <div class="ordertracking-panel">
+        <div class="ot-page-title"><span class="icon-order-tracking" aria-hidden="true"></span> Seguimiento de órdenes</div>
+        <div class="stats-row cols-4 stats-row-sm-gap ot-stats">
+          <div class="sc s-navy">
+            <div class="sc-ico">📦</div>
+            <div class="sc-lbl">Órdenes en producción</div>
+            <div class="sc-val" id="ot-count-active">0</div>
+            <div class="sc-sub neu">activas</div>
+          </div>
+          <div class="sc s-purple">
+            <div class="sc-ico">⚡</div>
+            <div class="sc-lbl">Prioritarias</div>
+            <div class="sc-val" id="ot-count-priority">0</div>
+            <div class="sc-sub pos">en seguimiento</div>
+          </div>
+          <div class="sc s-green">
+            <div class="sc-ico">🔧</div>
+            <div class="sc-lbl">En producción</div>
+            <div class="sc-val" id="ot-count-inprogress">0</div>
+            <div class="sc-sub">Lib-2 / Lib-3</div>
+          </div>
+          <div class="sc s-amber">
+            <div class="sc-ico">✅</div>
+            <div class="sc-lbl">Completadas</div>
+            <div class="sc-val" id="ot-count-completed">0</div>
+            <div class="sc-sub neu">últimas entregadas</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tbl-wrap ot-table">
+        <div class="tbl-hdr">
+          <div class="pf-title">Órdenes en seguimiento</div>
+          <div class="pf-sub">Filtrar por folio, producto, etapa o prioridad</div>
+        </div>
+        <div class="tbl-filters">
+          <input class="fi" type="search" id="ot-search" placeholder="Buscar órdenes...">
+          <div class="fs-animated">
+            <select class="fs" id="ot-stage-filter">
+              <option value="">Todas las etapas</option>
+              <option value="orden">Orden de fabricación</option>
+              <option value="lib2">Lib-2 · Soldadura</option>
+              <option value="lib3">Lib-3 · Ensamble</option>
+              <option value="done">Completadas</option>
+            </select>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>Folio</th><th>Producto</th><th>Tipo</th><th>Etapa</th><th>Piezas</th><th>Fecha</th><th>Acciones</th></tr></thead>
+          <tbody id="order-tracking-body"></tbody>
+        </table>
+      </div>
+    </div>

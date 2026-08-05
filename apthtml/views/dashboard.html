@@ -1,0 +1,199 @@
+    <!-- Vista: Dashboard principal con KPIs, pipeline, kanban y gráficas -->
+    <div class="view active" id="view-dashboard">
+
+      <div class="welcome-card">
+        <div class="welcome-left">
+          <div class="welcome-avatar user-av" id="welcomeUserAvatar">JA</div>
+          <div class="welcome-copy">
+            <div class="welcome-title">¡Bienvenido <span id="welcomeUserName">Johan Álvarez C.</span>!</div>
+            <div class="welcome-sub">Bienvenido al panel principal de APT Sistema de Producción</div>
+          </div>
+        </div>
+        <div class="welcome-right">
+          <img class="welcome-logo" src="assets/Video%20de%20WhatsApp%202025-09-02%20a%20las%2012.21.45_e0937468.gif" alt="Mascota de saludo">
+        </div>
+      </div>
+
+      <!-- Resumen principal -->
+      <div class="kpi-row">
+        <div class="kpi-big">
+          <div class="kpi-big-label">Producción</div>
+          <div class="kpi-big-value">4,820</div>
+          <div class="kpi-big-sub">piezas este mes</div>
+        </div>
+        <div class="kpi-big">
+          <div class="kpi-big-label">Órdenes</div>
+          <div class="kpi-big-value">23</div>
+          <div class="kpi-big-sub">órdenes totales</div>
+        </div>
+        <div class="kpi-big kpi-big-green">
+          <div class="kpi-big-label">% Aprobadas</div>
+          <div class="kpi-big-value">91%</div>
+          <div class="kpi-big-sub">tasa de aprobación</div>
+        </div>
+      </div>
+
+      <!-- Indicadores del módulo independiente -->
+      <div class="dash-section-title">📦 Recepción de Material — Independiente</div>
+      <div class="stats-row stats-row-triple stats-row-lg-gap">
+        <div class="sc s-amber clickable" onclick="go('lib1')">
+          <div class="sc-ico">📦</div>
+          <div class="sc-lbl">Lib-1 · Recepciones Registradas</div>
+          <div class="sc-val">12</div>
+          <div class="sc-sub neu">registros este mes</div>
+        </div>
+        <div class="sc s-amber clickable" onclick="go('lib1')">
+          <div class="sc-ico">✔</div>
+          <div class="sc-lbl">Materiales Aprobados</div>
+          <div class="sc-val">10</div>
+          <div class="sc-sub pos">▲ 83% aprobación</div>
+        </div>
+        <div class="sc s-amber clickable" onclick="go('lib1')">
+          <div class="sc-ico">⚠</div>
+          <div class="sc-lbl">Con Observaciones</div>
+          <div class="sc-val">2</div>
+          <div class="sc-sub neg">▼ requieren revisión</div>
+        </div>
+      </div>
+
+      <!-- Indicadores del flujo productivo -->
+      <div class="dash-section-title">🏭 Flujo de Fabricación — Orden → Lib-2 → Lib-3</div>
+
+      <!-- Pipeline visual de etapas -->
+      <div class="prod-flow-card">
+        <div class="pf-hdr">
+          <div class="pf-title">PIPELINE DE FABRICACIÓN</div>
+          <div class="pf-sub">Orden → Lib-2 → Lib-3 · Clic para acceder</div>
+        </div>
+        <div class="pf-body">
+          <div class="pf-stage ord" onclick="go('orden')">
+            <div class="pf-step">Paso 01 · Inicio</div>
+            <div class="pf-name">Orden de Fabricación</div>
+            <div class="pf-cnt">5 <span>activas</span></div>
+            <div class="pf-bar"><div class="pf-fill pf-fill-100"></div></div>
+          </div>
+          <div class="pf-stage l2" onclick="go('lib2')">
+            <div class="pf-step">Paso 02 · Proceso</div>
+            <div class="pf-name">Lib-2 · Soldadura y Métrica</div>
+            <div class="pf-cnt">2 <span>en revisión</span></div>
+            <div class="pf-bar"><div class="pf-fill pf-fill-40"></div></div>
+          </div>
+          <div class="pf-stage l3" onclick="go('lib3')">
+            <div class="pf-step">Paso 03 · Cierre</div>
+            <div class="pf-name">Lib-3 · Ensamble Final</div>
+            <div class="pf-cnt">1 <span>en revisión</span></div>
+            <div class="pf-bar"><div class="pf-fill pf-fill-20"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analítica y visualizaciones -->
+      <div class="charts-section-title">📊 Análisis de Producción — Mes en Curso</div>
+
+      <div class="charts-grid-wide">
+        <div class="chart-card">
+          <div class="chart-card-hdr chart-card-hdr-lite">
+            <div class="chart-card-title">ÓRDENES Y PIEZAS POR MES</div>
+            <div class="chart-card-sub">Últimos 8 meses</div>
+          </div>
+          <div class="chart-card-body chart-card-body-xl">
+            <div class="chart-wrap"><canvas id="chart-ordenes" height="160"></canvas></div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-hdr chart-card-hdr-lite">
+            <div class="chart-card-title">POR ETAPA</div>
+            <div class="chart-card-sub">Activos</div>
+          </div>
+          <div class="chart-card-body chart-card-body-xl">
+            <div class="chart-wrap"><canvas id="chart-etapas" height="220"></canvas></div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-hdr chart-card-hdr-lite">
+            <div class="chart-card-title">TIPO DE ORDEN</div>
+            <div class="chart-card-sub">Estándar vs Prioritario</div>
+          </div>
+          <div class="chart-card-body chart-card-body-xl">
+            <div class="chart-wrap"><canvas id="chart-tipo" height="160"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-card-hdr chart-card-hdr-lite">
+            <div class="chart-card-title">% APROBADOS VS OBSERVACIONES</div>
+            <div class="chart-card-sub">Lib-1 mensual</div>
+          </div>
+          <div class="chart-card-body chart-card-body-lg">
+            <div class="chart-wrap"><canvas id="chart-aprobados" height="150"></canvas></div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-hdr chart-card-hdr-lite">
+            <div class="chart-card-title">PIEZAS FABRICADAS</div>
+            <div class="chart-card-sub">Tendencia mensual</div>
+          </div>
+          <div class="chart-card-body chart-card-body-lg">
+            <div class="chart-wrap"><canvas id="chart-piezas" height="150"></canvas></div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-hdr chart-card-hdr-lite">
+            <div class="chart-card-title">MATERIALES RECIBIDOS</div>
+            <div class="chart-card-sub">Por categoría</div>
+          </div>
+          <div class="chart-card-body chart-card-body-lg">
+            <div class="chart-wrap"><canvas id="chart-materiales" height="150"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tablero visual de seguimiento -->
+      <div class="charts-section-title">🗂 Tablero Kanban — Estado de Órdenes en Curso</div>
+      <div class="kanban-wrap" id="kanban-board">
+        <div class="kb-col col-orden" data-col="orden" ondragover="onDragOver(event)" ondrop="onDrop(event,'orden')">
+          <div class="kb-col-hdr">
+            <div class="kb-col-title">📋 Orden de Fabricación</div>
+            <div class="kb-col-count" id="cnt-orden">0</div>
+          </div>
+          <div class="kb-body" id="col-orden"></div>
+        </div>
+        <div class="kb-col col-lib2" data-col="lib2" ondragover="onDragOver(event)" ondrop="onDrop(event,'lib2')">
+          <div class="kb-col-hdr">
+            <div class="kb-col-title">🔧 Lib-2 · Soldadura</div>
+            <div class="kb-col-count" id="cnt-lib2">0</div>
+          </div>
+          <div class="kb-body" id="col-lib2"></div>
+        </div>
+        <div class="kb-col col-lib3" data-col="lib3" ondragover="onDragOver(event)" ondrop="onDrop(event,'lib3')">
+          <div class="kb-col-hdr">
+            <div class="kb-col-title">✅ Lib-3 · Ensamble</div>
+            <div class="kb-col-count" id="cnt-lib3">0</div>
+          </div>
+          <div class="kb-body" id="col-lib3"></div>
+        </div>
+        <div class="kb-col col-done" data-col="done" ondragover="onDragOver(event)" ondrop="onDrop(event,'done')">
+          <div class="kb-col-hdr">
+            <div class="kb-col-title">🏁 Completado</div>
+            <div class="kb-col-count" id="cnt-done">0</div>
+          </div>
+          <div class="kb-body" id="col-done"></div>
+        </div>
+      </div>
+
+      <!-- Resumen tabular del dashboard -->
+      <div class="tbl-wrap">
+        <div class="tbl-hdr">
+          <div class="pf-title">REGISTROS RECIENTES</div>
+          <div class="pf-sub">Todas las etapas</div>
+        </div>
+        <table>
+          <thead><tr><th>Folio / Orden</th><th>Material / Producto</th><th>Tipo</th><th>Piezas</th><th>Etapa</th><th>Fecha</th><th>Acciones</th></tr></thead>
+          <tbody id="dash-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ════════════ LIB-1 INDEPENDIENTE ════════════ -->

@@ -1,0 +1,84 @@
+    <!-- Vista: Filtros, KPIs y generación de reportes imprimibles -->
+    <div class="view" id="view-reportes">
+      <div class="fl">
+        <div>
+          <div class="fc">
+            <div class="fc-hdr"><div class="fc-title">FILTROS DE REPORTE</div></div>
+            <div class="fc-body">
+              <div class="fr c4">
+                <div class="fg"><label>Fecha inicial</label><input type="date" id="rp-from"></div>
+                <div class="fg"><label>Fecha final</label><input type="date" id="rp-to"></div>
+                <div class="fg">
+                  <label>Etapa</label>
+                  <div class="fs-animated">
+                    <select class="fs" id="rp-stage">
+                      <option value="all">Todas</option>
+                      <option value="lib1">Lib-1 · Recepción</option>
+                      <option value="orden">Orden de Fabricación</option>
+                      <option value="lib2">Lib-2 · Soldadura</option>
+                      <option value="lib3">Lib-3 · Ensamble</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="fg">
+                  <label>Tipo</label>
+                  <div class="fs-animated">
+                    <select class="fs" id="rp-type">
+                      <option value="all">Todos</option>
+                      <option value="ESTANDAR">ESTANDAR</option>
+                      <option value="PRIORITARIO">PRIORITARIO</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <!-- MAPA BOTONES: Filtros Reportes -->
+              <div class="abar rp-actions">
+                <button class="btn btn-sec" id="btn-report-apply-filters" onclick="applyReportFilters()">Aplicar filtros</button>
+                <button class="btn btn-ghost" id="btn-report-reset-filters" onclick="resetReportFilters()">Restablecer</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc">
+            <div class="fc-hdr"><div class="fc-title">TIPOS DE REPORTE</div></div>
+            <div class="fc-body">
+              <div class="ir"><span class="ik">Resumen Diario/Semanal</span><span class="iv" id="rp-count-resumen">0 registros</span></div>
+              <div class="ir"><span class="ik">Reporte por Orden de Fabricación</span><span class="iv" id="rp-count-orden">0 registros</span></div>
+              <div class="ir"><span class="ik">Seguimiento de Hallazgos</span><span class="iv" id="rp-count-hallazgos">0 registros</span></div>
+              <div class="ir"><span class="ik">Informe de Tiempos por Liberación</span><span class="iv" id="rp-count-tiempos">0 órdenes</span></div>
+              <!-- MAPA BOTONES: Generación de reportes -->
+              <div class="abar rp-actions">
+                <button class="btn btn-pri" id="btn-report-resumen" onclick="generatePdfReport('resumen')"><span class="icon-file" aria-hidden="true"></span> Generar Resumen</button>
+                <button class="btn btn-sec" id="btn-report-orden" onclick="generatePdfReport('orden')"><span class="icon-file" aria-hidden="true"></span> Generar por Orden</button>
+                <button class="btn btn-green" id="btn-report-hallazgos" onclick="generatePdfReport('hallazgos')"><span class="icon-file" aria-hidden="true"></span> Generar Hallazgos</button>
+                <button class="btn btn-sec" id="btn-report-tiempos" onclick="generateLeadTimeReport()"><span class="icon-clock" aria-hidden="true"></span> Generar Tiempos</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="ic">
+            <div class="ic-hdr">RESUMEN ACTUAL</div>
+            <div class="ic-body">
+              <div class="ir"><span class="ik">Registros filtrados</span><span class="iv" id="rp-total">0</span></div>
+              <div class="ir"><span class="ik">Lib-1 Recepción</span><span class="iv" id="rp-lib1">0</span></div>
+              <div class="ir"><span class="ik">Orden de Fabricación</span><span class="iv" id="rp-orden">0</span></div>
+              <div class="ir"><span class="ik">Lib-2 Soldadura</span><span class="iv" id="rp-lib2">0</span></div>
+              <div class="ir"><span class="ik">Lib-3 Ensamble</span><span class="iv" id="rp-lib3">0</span></div>
+              <div class="ir"><span class="ik">Prom. Orden (días)</span><span class="iv" id="rp-avg-orden">0.0</span></div>
+              <div class="ir"><span class="ik">Prom. Lib-2 (días)</span><span class="iv" id="rp-avg-lib2">0.0</span></div>
+              <div class="ir"><span class="ik">Prom. Lib-3 (días)</span><span class="iv" id="rp-avg-lib3">0.0</span></div>
+            </div>
+          </div>
+          <div class="ic">
+            <div class="ic-hdr">NOTA</div>
+            <div class="ic-body">
+              <div class="si-date">Estos reportes usan los registros capturados en el sistema y abren una vista lista para imprimir como PDF.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════ CONFIGURACIÓN ════════════ -->

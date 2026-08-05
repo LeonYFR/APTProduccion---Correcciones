@@ -1,0 +1,129 @@
+<!-- Vista: Proveedores -->
+<div class="view" id="view-proveedores">
+  <section class="providers-page" aria-labelledby="providersTitle">
+    <header class="providers-hero">
+      <div>
+        <h1 id="providersTitle">Proveedores</h1>
+        <p>Consulta y administraci&oacute;n de proveedores registrados.</p>
+      </div>
+    </header>
+
+    <div class="providers-toolbar">
+      <label class="prov-searchbox" for="provSearch">
+        <span class="icon-search" aria-hidden="true"></span>
+        <input id="provSearch" type="search" placeholder="Buscar proveedor..." autocomplete="off">
+      </label>
+
+      <label class="prov-filterbox fs-animated" for="provStatusFilter">
+        <span class="icon-filter" aria-hidden="true"></span>
+        <select class="fs" id="provStatusFilter">
+          <option value="">Filtrar por estado</option>
+          <option value="Activo">Activos</option>
+          <option value="Inactivo">Inactivos</option>
+        </select>
+      </label>
+
+      <button class="btn btn-pri prov-new-btn" id="btnNewProveedor" type="button">
+        <span class="icon-plus" aria-hidden="true"></span>
+        Nuevo proveedor
+      </button>
+    </div>
+
+    <div class="prov-cards" aria-label="Resumen de proveedores">
+      <article class="prov-stat stat-total">
+        <div class="stat-icon"><span class="icon-users" aria-hidden="true"></span></div>
+        <div>
+          <div class="card-title">Total proveedores</div>
+          <div class="card-value" id="stat-total">0</div>
+          <div class="card-sub">Registrados en el sistema</div>
+        </div>
+      </article>
+      <article class="prov-stat stat-active">
+        <div class="stat-icon"><span class="icon-shield" aria-hidden="true"></span></div>
+        <div>
+          <div class="card-title">Activos</div>
+          <div class="card-value" id="stat-activos">0</div>
+          <div class="card-sub" id="stat-activos-sub">0% del total</div>
+        </div>
+      </article>
+      <article class="prov-stat stat-invoices">
+        <div class="stat-icon"><span class="icon-file" aria-hidden="true"></span></div>
+        <div>
+          <div class="card-title">Con facturas recientes</div>
+          <div class="card-value" id="stat-facturas">0</div>
+          <div class="card-sub">&Uacute;ltimos 60 d&iacute;as</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="providers-workspace">
+      <section class="prov-table-card" aria-label="Listado de proveedores">
+        <div class="prov-table-wrap">
+          <table class="prov-table" id="provTable">
+            <thead>
+              <tr>
+                <th>C&oacute;digo</th>
+                <th>Empresa</th>
+                <th>Direcci&oacute;n</th>
+                <th>Ciudad o municipio</th>
+                <th>Estado</th>
+                <th>Tel&eacute;fono</th>
+                <th>Estado proveedor</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="prov-pagination">
+          <span id="provShowing">Mostrando 0 proveedores</span>
+          <div class="prov-pager-controls">
+            <select id="provPageSize" aria-label="Proveedores por pagina">
+              <option value="10">10 por pagina</option>
+              <option value="25">25 por pagina</option>
+            </select>
+            <button id="provPrevPage" type="button" disabled aria-label="Pagina anterior"><span class="icon-arrow-left" aria-hidden="true"></span></button>
+            <button id="provCurrentPage" type="button" class="active-page" aria-current="page">1</button>
+            <button id="provNextPage" type="button" disabled aria-label="Pagina siguiente"><span class="icon-arrow-right" aria-hidden="true"></span></button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="providers-side" id="provDetail" aria-label="Detalle del proveedor">
+        <div class="detail-head">
+          <div class="side-avatar" id="provAvatar">C1</div>
+          <div class="detail-title">
+            <div class="detail-name-row">
+              <h2 id="provName">CONDUIT S.A. DE C.V.</h2>
+            </div>
+          </div>
+          <button class="detail-close" type="button" aria-label="Cerrar detalle"><span aria-hidden="true">×</span></button>
+        </div>
+
+        <dl class="side-info">
+          <div><dt>C&oacute;digo</dt><dd id="provCode">1</dd></div>
+          <div><dt>Direcci&oacute;n</dt><dd id="provAddress">AV MEXICO ORIENTE 36</dd></div>
+          <div><dt>Ciudad/Municipio</dt><dd id="provCity">ECATEPEC DE MORELOS</dd></div>
+          <div><dt>Estado</dt><dd id="provState">Estado de MEXICO</dd></div>
+          <div><dt>Pais</dt><dd id="provCountry">MEXICO</dd></div>
+          <div><dt>Tel&eacute;fono</dt><dd id="provPhone">57798200</dd></div>
+          <div><dt>Estado proveedor</dt><dd><span id="provStatusInline" class="badge badge-success">Activo</span></dd></div>
+          <div><dt>Fecha de registro</dt><dd id="provDate">12/03/2024</dd></div>
+        </dl>
+
+        <div class="invoices">
+          <div class="invoices-hdr">
+            <span>&Uacute;ltimas facturas</span>
+            <button type="button" class="link-btn" id="provInvoicesAllTop">Ver todas</button>
+          </div>
+          <ul id="provInvoices" class="invoices-list"></ul>
+          <button type="button" class="invoices-all" id="provInvoicesAllBottom">
+            Ver historial completo de facturas
+            <span class="icon-arrow-right" aria-hidden="true"></span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </section>
+</div>

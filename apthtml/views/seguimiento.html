@@ -1,0 +1,74 @@
+    <!-- Vista: Seguimiento de producto no conforme con KPIs y filtros -->
+    <div class="view" id="view-seguimiento">
+      <div class="fc">
+        <div class="fc-hdr"><div class="fc-title">SEGUIMIENTO DE PRODUCTO NO CONFORME (PNC)</div></div>
+        <div class="fc-body">
+          <div class="tbl-filters">
+            <input class="fi" id="pnc-search" placeholder="Buscar por folio, orden, producto, hallazgo...">
+            <div class="fs-animated">
+              <select class="fs" id="pnc-state">
+                <option value="all">Todos los estados</option>
+                <option value="Abierto">Abierto</option>
+                <option value="En proceso">En proceso</option>
+                <option value="Cerrado">Cerrado</option>
+              </select>
+            </div>
+            <div class="fs-animated">
+              <select class="fs" id="pnc-disposition">
+                <option value="all">Todas las disposiciones</option>
+                <option value="Retrabajo">Retrabajo</option>
+                <option value="Uso bajo concesión">Uso bajo concesión</option>
+                <option value="Scrap">Scrap</option>
+                <option value="Reclasificación">Reclasificación</option>
+              </select>
+            </div>
+            <!-- MAPA BOTONES: Filtros PNC -->
+            <button class="btn btn-sec" id="btn-pnc-filter" type="button" onclick="applyPncFilters()"><span class="icon-filter" aria-hidden="true"></span> Filtrar</button>
+            <button class="btn btn-ghost" id="btn-pnc-reset" type="button" onclick="resetPncFilters()">Limpiar</button>
+          </div>
+
+          <div class="pnc-kpis">
+            <div class="pnc-kpi">
+              <div class="pnc-kpi-lbl">Total PNC</div>
+              <div class="pnc-kpi-val" id="pnc-kpi-total">0</div>
+            </div>
+            <div class="pnc-kpi">
+              <div class="pnc-kpi-lbl">Abiertos</div>
+              <div class="pnc-kpi-val" id="pnc-kpi-open">0</div>
+            </div>
+            <div class="pnc-kpi">
+              <div class="pnc-kpi-lbl">Cerrados</div>
+              <div class="pnc-kpi-val" id="pnc-kpi-closed">0</div>
+            </div>
+            <div class="pnc-kpi danger">
+              <div class="pnc-kpi-lbl">Vencidos</div>
+              <div class="pnc-kpi-val" id="pnc-kpi-overdue">0</div>
+            </div>
+          </div>
+
+          <div class="tbl-wrap pnc-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Folio PNC</th>
+                  <th>Orden</th>
+                  <th>Producto</th>
+                  <th>Hallazgo</th>
+                  <th>Disposición</th>
+                  <th>Estado</th>
+                  <th>Responsable</th>
+                  <th>Compromiso</th>
+                </tr>
+              </thead>
+              <tbody id="pnc-tbody"></tbody>
+            </table>
+          </div>
+
+          <!-- MAPA BOTONES: Reporte de seguimiento -->
+          <div class="abar rp-actions">
+            <button class="btn btn-pri" id="btn-pnc-report" type="button" onclick="generatePncTrackingReport()"><span class="icon-file" aria-hidden="true"></span> Reporte de Acción Correctiva</button>
+          </div>
+        </div>
+      </div>
+    </div>
+

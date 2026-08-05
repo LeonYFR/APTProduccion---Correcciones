@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APT Sistema de Producción — Recuperar contraseña</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/LOGO_ANDAMIOS_02.png?v=2">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/LOGO_ANDAMIOS_02.png?v=2">
+  <link rel="apple-touch-icon" href="assets/LOGO_ANDAMIOS_02.png?v=2">
+  <link rel="shortcut icon" href="assets/LOGO_ANDAMIOS_02.png?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto+Slab:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/icons-css-local.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-logo"><img src="assets/LOGO_ANDAMIOS_02.png" alt="Andamios Torres"></div>
+      <h1 class="auth-title">RECUPERAR <span class="auth-highlight">CONTRASEÑA</span></h1>
+      <p class="auth-sub">Ingresa tu correo y te enviaremos un enlace para restablecerla.</p>
+    </div>
+    <div class="auth-body">
+      <form id="forgotForm" onsubmit="handleForgot(event)">
+        <div class="form-group fg">
+          <label for="email">Correo electrónico</label>
+          <input id="email" name="email" type="email" placeholder="usuario@apt.com" required>
+        </div>
+        <button type="submit" class="btn-primary">ENVIAR INSTRUCCIONES</button>
+      </form>
+      <div class="auth-footer">
+        <span>¿Ya recuerdas tu contraseña?</span>
+        <a href="login.html" class="btn-secondary-link">Volver al Login</a>
+      </div>
+    </div>
+  </div>
+  <script src="js/auth.js"></script>
+  <script src="js/auth-ui.js"></script>
+  <script src="js/forgot.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+    <!-- Vista: Consulta global de registros capturados -->
+    <div class="view" id="view-registros">
+
+      <!-- Tabla global de consultas -->
+      <div class="tbl-wrap">
+        <div class="tbl-filters">
+          <input class="fi" id="reg-search" placeholder="🔍  Buscar por folio, orden, material…">
+          <div class="fs-animated">
+            <select class="fs" id="reg-stage-filter">
+              <option value="">Todas las etapas</option>
+              <option value="lib1">Lib-1 · Recepción</option>
+              <option value="orden">Orden</option>
+              <option value="lib2">Lib-2 · Soldadura</option>
+              <option value="lib3">Lib-3 · Ensamble</option>
+              <option value="done">Completado</option>
+            </select>
+          </div>
+          <div class="fs-animated">
+            <select class="fs" id="reg-type-filter">
+              <option value="">Todo tipo</option>
+              <option value="ESTANDAR">ESTANDAR</option>
+              <option value="PRIORITARIO">PRIORITARIO</option>
+            </select>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>Folio / Orden</th><th>Material / Producto</th><th>Clave</th><th>Tipo</th><th>Piezas</th><th>Etapa</th><th>Fecha</th><th>Acciones</th></tr></thead>
+          <tbody id="reg-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ════════════ REPORTES PDF ════════════ -->

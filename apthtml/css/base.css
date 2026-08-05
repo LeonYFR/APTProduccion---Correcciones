@@ -1,0 +1,228 @@
+/* ─────────────────────────────────────────────────────────
+	BASE.CSS
+	Variables CSS, estilos de reset y fundamentales del sistema.
+	───────────────────────────────────────────────────────── */
+
+:root {
+  /* ── COLORES PRIMARIOS ── */
+  --red: #DA3347;
+  --red-h: #BF2A3D;
+  --navy: #1B3C5E;
+  --navy-mid: #2B6199;
+  --navy-light: #4A79AC;
+  
+  /* ── COLORES SECUNDARIOS ── */
+  --purple: #2B6199;
+  --green: #2f9e7f;
+  --amber: #FA6301;
+  --amber-h: #d97c04;
+  
+  /* ── ESCALA DE GRISES ── */
+  --g100: #F3F3F3;
+  --g200: #D8DEE5;
+  --g300: #cbd5e1;
+  --g400: #6C7784;
+  --g600: #393939;
+  
+  /* ── TIPOGRAFÍA ── */
+  --font-display: 'Montserrat', sans-serif;
+  --font-text: 'Montserrat', sans-serif;
+  --font-secondary: 'Roboto Slab', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  /* ── ESPACIADO ── */
+  --sw: 262px;
+  
+  /* ── TEMA POR DEFECTO ── */
+  --bg-primary: #fff;
+  --bg-secondary: #f4f6f8;
+  --text-primary: #0d1b2a;
+  --text-secondary: #4a6278;
+  --border-color: #e2e8ef;
+}
+
+/* ── TEMA OSCURO ── */
+[data-theme="dark"] {
+  --bg-primary: #1a2332;
+  --bg-secondary: #0d1520;
+  --text-primary: #f0f4f8;
+  --text-secondary: #a3b4c4;
+  --border-color: #2d3d50;
+}
+
+/* ── RESET GLOBAL ── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-text), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #f4f6f8;
+  color: #0d1b2a;
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  line-height: 1.5;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WRhyzbi.woff2') format('woff2');
+}
+
+/* ── TIPOGRAFÍA ── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.5em;
+  color: #0d1b2a;
+}
+
+h1 { font-size: 32px; font-weight: 800; }
+h2 { font-size: 24px; font-weight: 800; }
+h3 { font-size: 20px; font-weight: 700; }
+h4 { font-size: 16px; font-weight: 700; }
+h5 { font-size: 14px; font-weight: 600; }
+h6 { font-size: 12px; font-weight: 600; }
+
+p {
+  margin-bottom: 1em;
+  line-height: 1.6;
+}
+
+a {
+  color: #0d1b2a;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--red);
+}
+
+/* ── ELEMENTOS DE FORMULARIO ── */
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: 14px;
+  color: #0d1b2a;
+  line-height: 1.5;
+  background: #fff;
+  border: 1px solid #e2e8ef;
+  border-radius: 6px;
+  padding: 8px 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #0d1b2a;
+  box-shadow: 0 0 0 3px rgba(13, 27, 42, 0.1);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5em;
+  font-weight: 600;
+  color: #0d1b2a;
+  font-size: 14px;
+}
+
+/* ── BOTONES ── */
+button,
+.btn {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(13, 27, 42, 0.08);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e2e8ef;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8fa3b8;
+}
+
+/* ── UTILIDADES ── */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+.text-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--red);
+  color: white;
+  padding: 8px;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1200px) {
+  html { font-size: 15px; }
+}
+
+@media (max-width: 768px) {
+  html { font-size: 14px; }
+  h1 { font-size: 24px; }
+  h2 { font-size: 20px; }
+}

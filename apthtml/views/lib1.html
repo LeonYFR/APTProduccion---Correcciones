@@ -1,0 +1,114 @@
+    <!-- Vista: Liberación 1 para recepción e inspección de material -->
+    <div class="view" id="view-lib1">
+
+      <!-- Formulario principal y panel lateral -->
+      <div class="fl">
+        <div>
+
+          <!-- Encabezado y datos base -->
+          <div class="fc">
+            <div class="fc-hdr">
+              <div class="fc-title">CONTROL DE LIBERACIÓN 1 · RECEPCIÓN DE MATERIAL</div>
+              <div class="fc-badge">FIG01-00</div>
+              <div class="fc-tag indep">INDEPENDIENTE</div>
+            </div>
+            <div class="fc-body">
+              <div class="fr c4">
+                <div class="fg"><label>Folio de liberación</label><input type="text" id="l1-folio" placeholder="L1-1032"></div>
+                <div class="fg"><label>Fecha</label><input type="text" id="l1-fecha" readonly></div>
+                <div class="fg"><label>Responsable</label><input type="text" id="l1-responsable" readonly></div>
+                <div class="fg"><label>NCA (Nivel de calidad aceptable)</label><div class="input-with-suffix"><input type="number" id="l1-nca" value="4.0" readonly><span>%</span></div></div>
+              </div>
+              <div class="fr c2">
+                <div class="fg"><label>Nivel de inspección</label><select id="l1-inspection-level"><option>Reducido</option><option selected>Normal</option><option>Riguroso</option></select></div>
+                <div class="fg"><label>Facturas asociadas</label><div class="invoice-tags" id="l1-invoices-list"><span class="invoice-tag">FAC-1926<button type="button" class="tag-remove">×</button></span><span class="invoice-tag">FAC-126124887<button type="button" class="tag-remove">×</button></span></div></div>
+              </div>
+              <div class="fg field-note">El folio se genera automáticamente.</div>
+            </div>
+          </div>
+
+          <!-- Partidas del material recibido -->
+          <div class="fc">
+            <div class="fc-hdr"><div class="fc-title">PARTIDAS DE MATERIALES RECIBIDOS</div></div>
+            <div class="fc-body">
+              <div class="pt-hdr">
+                <span>#</span><span>Material / Descripción</span><span>Total Pzas</span><span>Pzas Muestreo</span><span>Observaciones</span><span>Factura N°</span><span>Liberado</span><span></span>
+              </div>
+              <div id="partidas-list"></div>
+              <button class="add-btn" id="btn-lib1-add-partida" onclick="addPartida()"><span class="icon-plus" aria-hidden="true"></span> Agregar partida de material</button>
+            </div>
+          </div>
+
+          <!-- Criterios de liberación -->
+          <div class="fc">
+            <div class="fc-hdr"><div class="fc-title">CRITERIOS DE LIBERACIÓN 1</div></div>
+            <div class="fc-body">
+              <div id="lib1-criteria-list" class="lib1-criteria-list"></div>
+              <div class="fr c2 fr-spaced-top">
+                <div class="fg">
+                  <label>Disposición Final</label>
+                  <select id="l1-final-disposition">
+                    <option value="">Selecciona una disposición</option>
+                    <option value="aceptado">Aceptado</option>
+                    <option value="aceptado-condicion">Aceptado con condición</option>
+                    <option value="rechazado">Rechazado</option>
+                    <option value="cuarentena">En cuarentena</option>
+                  </select>
+                </div>
+                <div class="fg">
+                  <label>Observación de No Conformidad</label>
+                  <input type="text" id="l1-nc-note" placeholder="Describe el motivo cuando exista no conformidad o condición.">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Firma del responsable -->
+          <div class="fc">
+            <div class="fc-hdr"><div class="fc-title">RESPONSABLE DE REVISIÓN</div></div>
+            <div class="fc-body">
+              <div class="fr c2">
+                <div class="fg"><label>Nombre de quien revisa</label><input type="text" id="l1-reviewer" value="Ing. Alvarez Cerecedo Johan Jafet"></div>
+                <div class="fg"><label>Cargo</label><input type="text" id="l1-role" value="Inspector de Calidad"></div>
+              </div>
+              <div class="fnote">REVISIÓN 00 &nbsp;|&nbsp; EMITE: INSPECTOR DE CALIDAD &nbsp;|&nbsp; REVISA: COORDINADORA DE GESTIÓN DE CALIDAD &nbsp;|&nbsp; APRUEBA: DIRECTOR GENERAL</div>
+            </div>
+          </div>
+
+          <!-- MAPA BOTONES: Acciones Lib-1 -->
+          <div class="abar">
+            <button class="btn btn-sec" id="btn-lib1-pdf"><span class="icon-file" aria-hidden="true"></span> Generar PDF</button>
+            <button class="btn btn-pri" id="btn-lib1-save" onclick="saveLib1()"><span class="icon-download" aria-hidden="true"></span> Guardar Lib-1</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="ic">
+            <div class="ic-hdr">FLUJO DE RECEPCIÓN</div>
+            <div class="ic-body">
+              <div class="steps">
+                <div class="si"><div class="sc2 done">✓</div><div class="si-info"><div class="si-name">Seguimiento LIB 1</div><div class="si-date">Completado</div></div></div>
+                <div class="si"><div class="sc2 done">✓</div><div class="si-info"><div class="si-name">Creación de proveedores</div><div class="si-date">Completado</div></div></div>
+                <div class="si"><div class="sc2 done">✓</div><div class="si-info"><div class="si-name">Crear factura</div><div class="si-date">Completado</div></div></div>
+                <div class="si"><div class="sc2 cur">4</div><div class="si-info"><div class="si-name">Lib-1 · Recepción</div><div class="si-date">Paso actual</div></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="ic lib1-summary-card">
+            <div class="ic-hdr">Resumen de liberación</div>
+            <div class="ic-body">
+              <div class="lib1-summary-list">
+                <div class="lib1-summary-row"><span><span class="icon-file" aria-hidden="true"></span> Total de facturas</span><strong id="l1-sum-invoices">2</strong></div>
+                <div class="lib1-summary-row"><span><span class="icon-folder" aria-hidden="true"></span> Total de partidas</span><strong id="l1-sum-items">2</strong></div>
+                <div class="lib1-summary-row"><span><span class="icon-calendar" aria-hidden="true"></span> Cantidad total recibida</span><strong><b id="l1-sum-received">395</b> piezas</strong></div>
+                <div class="lib1-summary-row"><span><span class="icon-calendar" aria-hidden="true"></span> Cantidad total muestreada</span><strong class="purple"><b id="l1-sum-sampled">30</b> piezas</strong></div>
+                <div class="lib1-summary-row"><span><span class="icon-check" aria-hidden="true"></span> Cantidad aceptada</span><strong class="green"><b id="l1-sum-accepted">395</b> piezas</strong></div>
+                <div class="lib1-summary-row"><span><span class="icon-close" aria-hidden="true"></span> Cantidad rechazada</span><strong class="red"><b id="l1-sum-rejected">0</b> piezas</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════ ORDEN DE FABRICACIÓN ════════════ -->

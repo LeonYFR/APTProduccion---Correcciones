@@ -1,0 +1,124 @@
+    <!-- Vista: Configuracion de apariencia, perfil, preferencias y versiones -->
+    <div class="view" id="view-config">
+      <div class="cfg-wrap">
+
+        <div class="fc">
+          <div class="fc-hdr"><div class="fc-title">APARIENCIA</div></div>
+          <div class="fc-body">
+            <div class="cfg-row">
+              <div class="cfg-info">
+                <div class="cfg-lbl">Tema</div>
+                <div class="cfg-desc">Cambia entre modo claro y oscuro</div>
+              </div>
+              <div class="cfg-opts">
+                <button class="cfg-opt active" id="btn-config-theme-light" onclick="setTheme('light')">Claro</button>
+                <button class="cfg-opt" id="btn-config-theme-dark" onclick="setTheme('dark')">Oscuro</button>
+              </div>
+            </div>
+
+            <div class="cfg-row">
+              <div class="cfg-info">
+                <div class="cfg-lbl">Tamano de letra</div>
+                <div class="cfg-desc">Ajusta la lectura general de la interfaz</div>
+              </div>
+              <div class="cfg-opts">
+                <button class="cfg-opt" id="btn-config-font-sm" onclick="setFontScale('sm')">A-</button>
+                <button class="cfg-opt active" id="btn-config-font-md" onclick="setFontScale('md')">A</button>
+                <button class="cfg-opt" id="btn-config-font-lg" onclick="setFontScale('lg')">A+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc">
+          <div class="fc-hdr"><div class="fc-title">PERFIL</div></div>
+          <div class="fc-body">
+            <div class="cfg-profile">
+              <div class="cfg-profile-avatar user-av" id="cfgProfileAvatar">JA</div>
+              <div class="cfg-profile-info">
+                <div class="cfg-lbl" id="cfgProfileName">Johan Alvarez C.</div>
+                <div class="cfg-desc" id="cfgProfileRole">Ingeniero de Calidad</div>
+              </div>
+              <button class="btn btn-pri" id="btn-config-edit-profile" type="button" onclick="openProfileModal()">Editar perfil</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc">
+          <div class="fc-hdr"><div class="fc-title">EXPERIENCIA</div></div>
+          <div class="fc-body">
+            <div class="cfg-row">
+              <div class="cfg-info">
+                <div class="cfg-lbl">Confirmar antes de salir sin guardar</div>
+                <div class="cfg-desc">Muestra aviso al cambiar de vista cuando hay cambios pendientes</div>
+              </div>
+              <div class="cfg-opts">
+                <label class="cfg-toggle">
+                  <input type="checkbox" id="cfg-confirm-leave" onchange="setConfirmBeforeLeave(this.checked)">
+                  <span>Activado</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="cfg-row">
+              <div class="cfg-info">
+                <div class="cfg-lbl">Recordar ultima vista abierta</div>
+                <div class="cfg-desc">Al recargar, abre la ultima seccion visitada</div>
+              </div>
+              <div class="cfg-opts">
+                <label class="cfg-toggle">
+                  <input type="checkbox" id="cfg-remember-view" onchange="setRememberLastView(this.checked)">
+                  <span>Activado</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc">
+          <div class="fc-hdr"><div class="fc-title">CONEXION API</div></div>
+          <div class="fc-body">
+            <div class="cfg-row">
+              <div class="cfg-info">
+                <div class="cfg-lbl">IP / URL del backend</div>
+                <div class="cfg-desc">Define a que servidor FastAPI se conecta este cliente HTML.</div>
+              </div>
+              <div class="cfg-opts">
+                <input id="apiBaseUrlInput" type="url" placeholder="http://localhost:8000" autocomplete="off">
+              </div>
+            </div>
+            <div class="cfg-row">
+              <div class="cfg-info">
+                <div class="cfg-lbl">Estado de conexion</div>
+                <div class="cfg-desc" id="apiConfigMessage">Sin probar conexion.</div>
+              </div>
+              <div class="cfg-opts">
+                <button class="cfg-opt" id="btnTestApiBaseUrl" type="button">Probar</button>
+                <button class="cfg-opt active" id="btnSaveApiBaseUrl" type="button">Guardar</button>
+                <button class="cfg-opt" id="btnResetApiBaseUrl" type="button">Restaurar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc">
+          <div class="fc-hdr"><div class="fc-title">VERSIONES</div></div>
+          <div class="fc-body">
+            <div class="cfg-row">
+              <div class="cfg-info">
+                <div class="cfg-lbl">Version actual</div>
+                <div class="cfg-desc">
+                  <span id="appVersion">v1.0</span>
+                  <span id="appVersionDate"></span>
+                </div>
+              </div>
+              <div class="cfg-opts"></div>
+            </div>
+            <div class="cfg-version-log" id="appChangeLog">
+              <div class="cfg-desc">Cargando historial de cambios...</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>

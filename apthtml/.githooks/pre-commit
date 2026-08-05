@@ -1,0 +1,8 @@
+#!/bin/sh
+# Pre-commit hook: sync version.json from FRONTEND_CHANGELOG.md before commit
+NODE=$(command -v node || command -v node.exe)
+if [ -n "$NODE" ]; then
+  "$NODE" "$(dirname "$0")/../scripts/bump-version.js" || exit 1
+  # Ensure the updated file is staged (script already tries, but ensure here)
+  git add version.json || true
+fi

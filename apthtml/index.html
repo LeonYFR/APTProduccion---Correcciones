@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APT Sistema de Producción</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/LOGO_ANDAMIOS_02.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/LOGO_ANDAMIOS_02.png?v=2">
+<link rel="apple-touch-icon" href="assets/LOGO_ANDAMIOS_02.png?v=2">
+<link rel="shortcut icon" href="assets/LOGO_ANDAMIOS_02.png?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto+Slab:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/icons-css-local.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/forms.css">
+<link rel="stylesheet" href="css/modal.css">
+<link rel="stylesheet" href="css/proveedores.css">
+</head>v
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a> 
+
+<!-- ══ SIDEBAR ══ -->
+<aside class="sb" role="navigation" aria-label="Navegación principal">
+  <div class="sb-brand">
+    <div class="brand-stack">
+      <div class="brand-mark-wrap">
+        <img class="brand-mark" src="assets/LOGO_ANDAMIOS_02.png" alt="Andamios Torres">
+      </div>
+      <div class="brand-name">APT Sistema de Producción</div>
+      <div class="brand-iso">Andamios y Proyectos Torres</div>
+    </div>
+  </div>
+
+  <div class="sb-groups">
+    <!-- MAPA BOTONES: Sidebar General -->
+    <section class="sb-group open" id="group-general" data-group="general">
+      <button class="sb-group-toggle" id="btn-nav-group-general" type="button" aria-expanded="true" onclick="toggleSidebarGroup('general')">
+        <span class="sb-lbl">General</span>
+        <span class="sb-group-arrow">▾</span>
+      </button>
+      <div class="sb-group-body">
+        <div class="nav active" id="btn-nav-dashboard" onclick="go('dashboard')"><span class="ni icon-home" aria-hidden="true"></span> Inicio</div>
+        <div class="nav" id="btn-nav-materiales" onclick="go('materiales')"><span class="ni icon-folder" aria-hidden="true"></span> Materiales</div>
+        <div class="nav" id="btn-nav-registros" onclick="go('registros')"><span class="ni icon-folder" aria-hidden="true"></span> Todos los Registros <span class="nbadge">8</span></div>
+        <div class="nav" id="btn-nav-reportes" onclick="go('reportes')"><span class="ni icon-download" aria-hidden="true"></span> Reportes PDF</div>
+        <div class="nav" id="btn-nav-ordertracking" onclick="go('ordertracking')"><span class="ni icon-order-tracking" aria-hidden="true"></span> Seguimiento de Órdenes</div>
+        <div class="nav" id="btn-nav-chat" onclick="go('chat')"><span class="ni icon-chat" aria-hidden="true"></span> Chat interno <span class="nbadge hidden" id="chatUnreadBadge">0</span></div>
+        <div class="nav" id="btn-nav-seguimiento" onclick="go('seguimiento')"><span class="ni icon-warning" aria-hidden="true"></span> Seguimiento PNC</div>
+      </div>
+    </section>
+
+    <section class="sb-group open" id="group-lib1" data-group="lib1">
+      <button class="sb-group-toggle" id="btn-nav-group-lib1" type="button" aria-expanded="true" onclick="toggleSidebarGroup('lib1')">
+        <span class="sb-lbl">Recepción de Material</span>
+        <span class="sb-group-arrow">▾</span>
+      </button>
+      <div class="sb-group-body">
+        <div class="nav-parent-row">
+          <div class="nav nav-parent-label" id="btn-nav-seguimiento-lib1" onclick="go('seguimientolib1')">
+            <span class="ni icon-document-search" aria-hidden="true"></span> Seguimiento LIB 1
+          </div>
+        </div>
+        <div class="nav-submenu" id="seguimientolib1-submenu">
+          <div class="nav" id="btn-nav-lib1" onclick="go('lib1')">
+            <span class="ni icon-folder" aria-hidden="true"></span> Lib-1 · Recepción
+          </div>
+        </div>
+        <div class="nav" id="btn-nav-proveedores" onclick="go('proveedores')">
+          <span class="ni icon-folder" aria-hidden="true"></span> Proveedores
+        </div>
+        <div class="nav" id="btn-nav-factura" onclick="go('factura')">
+          <span class="ni icon-file" aria-hidden="true"></span> Facturas
+        </div>
+      </div>
+    </section>
+
+    <section class="sb-group open" id="group-flow" data-group="flow">
+      <button class="sb-group-toggle" id="btn-nav-group-flow" type="button" aria-expanded="true" onclick="toggleSidebarGroup('flow')">
+        <span class="sb-lbl">Flujo de Fabricación</span>
+        <span class="sb-group-arrow">▾</span>
+      </button>
+      <div class="sb-group-body">
+        <div class="sb-flow">
+          <div class="flow-chain">
+            <div class="flow-nav" id="btn-nav-orden" onclick="go('orden')">
+              <div class="fn-dot d-orden"></div> Orden de Fabricación
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-nav" id="btn-nav-lib2" onclick="go('lib2')">
+              <div class="fn-dot d-lib2"></div> Lib-2 · Soldadura
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-nav" id="btn-nav-lib3" onclick="go('lib3')">
+              <div class="fn-dot d-lib3"></div> Lib-3 · Ensamble
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="sb-footer">
+    <button class="sb-action" id="btn-nav-config" type="button" onclick="go('config')" aria-label="Configuración del sistema">
+      <span class="sb-action-ico icon-cog" aria-hidden="true"></span>
+      <span class="sb-action-lbl">Configuración</span>
+    </button>
+    <button class="sb-action sb-action-danger" id="btn-nav-logout" type="button" onclick="logout()">
+      <span class="sb-action-ico icon-logout" aria-hidden="true"></span>
+      <span class="sb-action-lbl">Cerrar sesión</span>
+    </button>
+  </div>
+</aside>
+
+<!-- ══ MAIN ══ -->
+<main class="main" role="main" id="main-content">
+  <div class="topbar">
+    <!-- MAPA BOTONES: Topbar -->
+    <button class="sb-toggle" type="button" id="sidebarToggle" aria-label="Mostrar u ocultar menú" aria-expanded="true" onclick="toggleSidebar()">
+      <span class="icon-menu" aria-hidden="true"></span>
+    </button>
+    <div class="tb-title" id="tb-title">PRINCIPAL</div>
+    <div class="tb-pill" id="tb-date"></div>
+    <div class="tb-right">
+      <div class="notif-wrap">
+        <button class="notif" id="notifButton" type="button" aria-label="Notificaciones" aria-expanded="false" onclick="toggleNotifications(event)">
+          <span class="notif-icon icon-bell" aria-hidden="true"></span>
+          <span class="notif-badge" id="notifBadge">0</span>
+        </button>
+        <div class="notif-panel" id="notifPanel">
+          <div class="notif-panel-hdr">
+            <div class="notif-panel-title">Notificaciones</div>
+            <div class="notif-panel-sub" id="notifSummary" aria-live="polite">Sin órdenes activas</div>
+          </div>
+          <div class="notif-list" id="notifList"></div>
+        </div>
+      </div>
+      <button class="tb-btn" id="btn-topbar-new-order" onclick="go('orden')"><span class="icon-plus" aria-hidden="true"></span> Nueva Orden</button>
+      <button class="tb-btn pri" id="btn-topbar-reportes" onclick="go('reportes')"><span class="icon-file" aria-hidden="true"></span> Generar PDF</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ════════════ DASHBOARD ════════════ -->
+    <div id="views-root"></div>
+
+
+  </div>
+</main>
+
+<!-- ════════════ MODAL PERFIL ════════════ -->
+<div class="moverlay" id="profileModal" onclick="closeProfileModal(event)">
+  <div class="modal modal-profile" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle" tabindex="-1">
+    <div class="m-hdr">
+      <div class="m-title" id="profileModalTitle">EDITAR PERFIL</div>
+      <button class="m-close" id="btn-profile-close" onclick="closeProfileModal()"><span class="icon-close" aria-hidden="true"></span></button>
+    </div>
+    <div class="m-body">
+      <div class="fg fg-spaced">
+        <label>Foto de Perfil</label>
+        <div class="photo-picker photo-picker-inline">
+          <div class="photo-preview" id="photoPreview"></div>
+          <input type="file" id="editPhoto" accept="image/*">
+        </div>
+      </div>
+      <div class="fg fg-spaced">
+        <label>Nombre Completo</label>
+        <input type="text" id="editName" placeholder="Tu nombre">
+      </div>
+      <div class="fg fg-spaced">
+        <label>Correo Electrónico</label>
+        <input type="email" id="editEmail" placeholder="tu@email.com" disabled>
+      </div>
+      <div class="fg fg-spaced">
+        <label>Rol / Cargo</label>
+        <input type="text" id="editRole" placeholder="Tu rol">
+      </div>
+      <!-- MAPA BOTONES: Modal perfil -->
+      <div class="m-acts">
+        <button class="btn btn-ghost" id="btn-profile-cancel" onclick="closeProfileModal()">Cancelar</button>
+        <button class="btn btn-pri" id="btn-profile-save" onclick="saveProfileChanges()">Guardar Cambios</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ MODAL DETALLE ════════════ -->
+<div class="moverlay" id="modal" onclick="closeModal(event)">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" tabindex="-1">
+    <div class="m-hdr">
+      <div class="m-title" id="m-title">DETALLE</div>
+      <button class="m-close" id="btn-modal-close" type="button" onclick="closeModal()"><span class="icon-close" aria-hidden="true"></span></button>
+    </div>
+    <div class="m-body">
+      <div class="m-grid" id="m-body"></div>
+      <!-- MAPA BOTONES: Modal detalle -->
+      <div class="m-acts">
+        <button class="btn btn-ghost" id="btn-modal-cerrar" type="button" onclick="closeModal()">Cerrar</button>
+        <button class="btn btn-sec" id="m-pdf" type="button"><span class="icon-file" aria-hidden="true"></span> PDF</button>
+        <button class="btn btn-pri" id="m-cta">Continuar <span class="icon-arrow-right" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/save.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/view-loader.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/tables.js"></script>
+<script src="js/criteria.js"></script>
+<script src="js/kanban.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/perfil.js"></script>
+<script src="js/notificaciones.js"></script>
+<script src="js/lib1-form.js"></script>
+<script src="js/reportes.js"></script>
+<script src="js/pnc.js"></script>
+<script src="js/materiales.js"></script>
+<script src="js/invoice-modal.js"></script>
+<script src="backend/config/config.js"></script>
+<script src="backend/exception/api-exception.js"></script>
+<script src="backend/client/base-api.js"></script>
+<script src="backend/client/endpoints/recepcion/proveedores-endpoints.js"></script>
+<script src="backend/client/endpoints/recepcion/ubicacion-endpoints.js"></script>
+<script src="backend/model/recepcion/proveedor-model.js"></script>
+<script src="backend/services/recepcion/proveedores-service.js"></script>
+<script src="backend/controller/recepcion/proveedores-controller.js"></script>
+<script src="backend/config/config-ui.js"></script>
+<script src="js/proveedores.js"></script>
+<script src="js/version.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

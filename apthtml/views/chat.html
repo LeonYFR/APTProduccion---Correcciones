@@ -1,0 +1,61 @@
+    <!-- Vista: Chat interno del sistema -->
+    <div class="view" id="view-chat">
+      <div class="chat-shell">
+        <aside class="chat-sidebar" aria-label="Canales de chat">
+          <div class="chat-sidebar-hdr">
+            <div class="chat-title">Chat interno</div>
+            <div class="chat-subtitle">Canales de operación</div>
+          </div>
+          <div class="chat-search-wrap">
+            <input class="chat-search" id="chat-search" type="search" placeholder="Buscar canal o mensaje...">
+          </div>
+          <div class="chat-channel-list" id="chat-channel-list"></div>
+        </aside>
+
+        <section class="chat-main" aria-label="Conversación">
+          <div class="chat-main-hdr">
+            <div>
+              <div class="chat-room-name" id="chat-room-name">General</div>
+              <div class="chat-room-meta" id="chat-room-meta">Comunicación interna de producción</div>
+            </div>
+            <button class="chat-room-action" type="button" onclick="clearCurrentChatChannel()">
+              <span class="icon-delete" aria-hidden="true"></span> Limpiar canal
+            </button>
+          </div>
+
+          <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+
+          <form class="chat-composer" id="chat-composer" onsubmit="sendChatMessage(event)">
+            <input class="chat-input" id="chat-input" type="text" placeholder="Escribe un mensaje..." autocomplete="off">
+            <button class="chat-send" type="submit" aria-label="Enviar mensaje">
+              <span class="icon-paper-plane" aria-hidden="true"></span>
+            </button>
+          </form>
+        </section>
+
+        <aside class="chat-details" aria-label="Detalles del canal">
+          <div class="chat-details-card">
+            <div class="chat-details-title">Detalles</div>
+            <div class="chat-details-row">
+              <span>Canal</span>
+              <strong id="chat-detail-channel">General</strong>
+            </div>
+            <div class="chat-details-row">
+              <span>Mensajes</span>
+              <strong id="chat-detail-count">0</strong>
+            </div>
+            <div class="chat-details-row">
+              <span>Última actividad</span>
+              <strong id="chat-detail-last">Sin mensajes</strong>
+            </div>
+          </div>
+
+          <div class="chat-details-card">
+            <div class="chat-details-title">Sugeridos</div>
+            <button class="chat-suggest" type="button" onclick="insertChatSuggestion('Se requiere revisión en esta orden.')">Revisión de orden</button>
+            <button class="chat-suggest" type="button" onclick="insertChatSuggestion('La pieza ya puede continuar a la siguiente etapa.')">Continuar etapa</button>
+            <button class="chat-suggest" type="button" onclick="insertChatSuggestion('Favor de validar medidas antes de liberar.')">Validar medidas</button>
+          </div>
+        </aside>
+      </div>
+    </div>

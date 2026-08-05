@@ -1,0 +1,91 @@
+    <!-- Vista: Orden de fabricación y componentes de corte -->
+    <div class="view" id="view-orden">
+
+      <!-- Captura de orden y resumen del flujo -->
+      <div class="fl">
+        <div>
+
+          <!-- Datos base de la orden -->
+          <div class="fc">
+            <div class="fc-hdr">
+              <div class="fc-title">ORDEN DE FABRICACIÓN</div>
+              <div class="fc-badge">FIG03-05</div>
+              <div class="fc-tag prod">PASO 1 DE 3</div>
+            </div>
+            <div class="fc-body">
+              <div class="fr c3">
+                <div class="fg"><label>N° Orden</label><input type="text" id="o-num" placeholder="510"></div>
+                <div class="fg"><label>Tipo de Orden</label><select><option>ESTANDAR</option><option>PRIORITARIO</option></select></div>
+                <div class="fg"><label>Fecha</label><input type="text" id="o-fecha" readonly></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Producto y volumen a fabricar -->
+          <div class="fc">
+            <div class="fc-hdr"><div class="fc-title">MATERIAL A FABRICAR</div></div>
+            <div class="fc-body">
+              <div class="fr c1"><div class="fg"><label>Nombre del Producto</label><input type="text" placeholder="Ej. Seguro de Escalera Marina"></div></div>
+              <div class="fr c2">
+                <div class="fg"><label>Clave</label><input type="text" placeholder="179"></div>
+                <div class="fg"><label>Piezas a Fabricar</label><input type="number" placeholder="300"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lista de componentes de corte -->
+          <div class="fc">
+            <div class="fc-hdr"><div class="fc-title">COMPONENTES DE CORTE</div></div>
+            <div class="fc-body">
+              <div class="ct-hdr"><span>Material / Perfil</span><span>Dimensiones de Corte</span><span>Pzas / Tira</span><span>Tiras a Cortar</span><span></span></div>
+              <div id="comp-list"></div>
+              <button class="add-btn" id="btn-orden-add-comp" onclick="addComp()"><span class="icon-plus" aria-hidden="true"></span> Agregar componente</button>
+            </div>
+          </div>
+
+          <!-- Observaciones y responsable -->
+          <div class="fc">
+            <div class="fc-hdr"><div class="fc-title">OBSERVACIONES Y ELABORÓ</div></div>
+            <div class="fc-body">
+              <div class="fr c1"><div class="fg"><label>Observaciones</label><textarea placeholder="Ingeniero de calidad y coordinador de fábrica deberán rectificar medidas de corte. ESTANDAR = no urgente | PRIORITARIO = urgente"></textarea></div></div>
+              <div class="fr c2">
+                <div class="fg"><label>Elaboró – Nombre</label><input type="text" value="Alvarez Cerecedo Johan Jafet"></div>
+                <div class="fg"><label>Cargo</label><input type="text" value="Ingeniero de Calidad"></div>
+              </div>
+              <div class="fnote">REVISIÓN 06 &nbsp;|&nbsp; EMITE: INGENIERO DE CALIDAD &nbsp;|&nbsp; REVISA: COORDINADORA DE GESTIÓN DE CALIDAD &nbsp;|&nbsp; APRUEBA: DIRECTOR GENERAL</div>
+            </div>
+          </div>
+
+          <!-- MAPA BOTONES: Acciones Orden -->
+          <div class="abar">
+            <button class="btn btn-sec" id="btn-orden-pdf"><span class="icon-file" aria-hidden="true"></span> Generar PDF</button>
+            <button class="btn btn-pri" id="btn-orden-save" onclick="saveOrden()"><span class="icon-download" aria-hidden="true"></span> Guardar Orden</button>
+            <button class="btn btn-green" id="btn-orden-next-lib2" onclick="go('lib2')"><span class="icon-arrow-right" aria-hidden="true"></span> Continuar a Lib-2</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="ic">
+            <div class="ic-hdr">FLUJO DE FABRICACIÓN</div>
+            <div class="ic-body">
+              <div class="steps">
+                <div class="si"><div class="sc2 cur">1</div><div class="si-info"><div class="si-name">Orden de Fabricación</div><div class="si-date">En proceso — actual</div></div></div>
+                <div class="si"><div class="sc2 pend">2</div><div class="si-info"><div class="si-name">Lib-2 · Soldadura y Métrica</div><div class="si-date">Pendiente</div></div></div>
+                <div class="si"><div class="sc2 pend">3</div><div class="si-info"><div class="si-name">Lib-3 · Ensamble Final</div><div class="si-date">Pendiente</div></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="ic">
+            <div class="ic-hdr">REVISIÓN 06</div>
+            <div class="ic-body">
+              <div class="ir"><span class="ik">Emite</span><span class="iv">Ingeniería</span></div>
+              <div class="ir"><span class="ik">Revisa</span><span class="iv">Coord. Calidad</span></div>
+              <div class="ir"><span class="ik">Aprueba</span><span class="iv">Dir. General</span></div>
+              <div class="ir"><span class="ik">Forma</span><span class="iv">FIG03-05</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════ LIB-2: SOLDADURA ════════════ -->

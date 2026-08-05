@@ -1,0 +1,69 @@
+    <!-- Vista: Catálogo de materiales con alta, edición y eliminación -->
+    <div class="view" id="view-materiales">
+      <div class="fc">
+        <div class="fc-hdr"><div class="fc-title">CATÁLOGO DE MATERIALES</div></div>
+        <div class="fc-body">
+          <div class="mat-cat-wrap">
+            <div class="mat-cat-row">
+              <input class="fi" id="mat-category-new" type="text" placeholder="Nueva categoría (Ej. Tubo)">
+              <button class="btn btn-sec" id="btn-mat-add-category" type="button" onclick="addMaterialCategory()">
+                <span class="icon-plus" aria-hidden="true"></span> Agregar categoría
+              </button>
+            </div>
+            <div class="mat-categories" id="mat-categories-list"></div>
+          </div>
+
+          <div class="mat-grid">
+            <div class="fg">
+              <label>Categoría</label>
+              <div class="fs-animated">
+                <select class="fs" id="mat-categoria">
+                  <option value="">Selecciona una categoría</option>
+                </select>
+              </div>
+            </div>
+            <div class="fg">
+              <label>Material</label>
+              <input id="mat-material" type="text" placeholder="Ej. Acero A36">
+            </div>
+            <div class="fg">
+              <label>Dimensiones</label>
+              <input id="mat-dimensiones" type="text" placeholder="Ej. 40x40x2 mm">
+            </div>
+            <div class="fg">
+              <label>Cortes</label>
+              <input id="mat-cortes" type="number" min="0" step="1" placeholder="Ej. 4">
+            </div>
+            <div class="fg">
+              <label>Piezas de corte</label>
+              <input id="mat-piezas" type="number" min="0" step="1" placeholder="Ej. 120">
+            </div>
+          </div>
+          <!-- MAPA BOTONES: Acciones Materiales -->
+          <div class="abar rp-actions">
+            <button class="btn btn-pri" id="btn-mat-submit" type="button" onclick="addMaterialItem()"><span class="icon-plus" aria-hidden="true"></span> Agregar material</button>
+            <button class="btn btn-ghost" id="btn-mat-cancel-edit" type="button" onclick="cancelMaterialEdit()" hidden>Cancelar edición</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tbl-wrap">
+        <div class="tbl-hdr">
+          <div class="pf-title">LISTA DE MATERIALES</div>
+          <div class="pf-sub" id="mat-count">0 registros</div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Categoría</th>
+              <th>Material</th>
+              <th>Dimensiones</th>
+              <th>Cortes</th>
+              <th>Piezas de corte</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="mat-tbody"></tbody>
+        </table>
+      </div>
+    </div>

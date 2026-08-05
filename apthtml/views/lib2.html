@@ -1,0 +1,88 @@
+    <!-- Vista: Liberación 2 enfocada en soldadura y métrica -->
+    <div class="view" id="view-lib2">
+
+      <!-- Captura de inspección para la segunda etapa -->
+      <div class="fl">
+        <div>
+          <div class="fc">
+            <div class="fc-hdr">
+              <div class="fc-title">CONTROL DE LIBERACIÓN 2 · SOLDADURA Y MÉTRICA</div>
+              <div class="fc-badge">FIG02-02</div>
+              <div class="fc-tag prod">PASO 2 DE 3</div>
+            </div>
+            <div class="fc-body">
+              <div class="fr c3">
+                <div class="fg"><label>Orden de Fabricación</label><select><option>510</option><option>508</option><option>505</option></select></div>
+                <div class="fg"><label>Total Fabricadas</label><input type="number" placeholder="300"></div>
+                <div class="fg"><label>Piezas Muestreo</label><input type="number" placeholder="26"></div>
+              </div>
+              <div class="fr c2">
+                <div class="fg"><label>Nivel de Inspección</label><select><option>Normal</option><option>Riguroso</option><option>Reducido</option></select></div>
+                <div class="fg"><label>Folio</label><input type="text" placeholder="237" readonly></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc"><div class="fc-hdr"><div class="fc-title">CRITERIOS – SOLDADURA</div></div><div id="c-sold"></div></div>
+          <div class="fc"><div class="fc-hdr"><div class="fc-title">CRITERIOS – MÉTRICA</div></div><div id="c-met"></div></div>
+
+          <div class="fc">
+            <div class="fc-hdr"><div class="fc-title">FIRMAS E INSTRUMENTOS DE MEDICIÓN</div></div>
+            <div class="fc-body">
+              <div class="fr c3">
+                <div class="fg"><label>Firma CORTE</label><input type="text" placeholder="Nombre / firma"></div>
+                <div class="fg"><label>Firma SOLDADURA</label><input type="text" placeholder="Nombre / firma"></div>
+                <div class="fg"><label>Firma TROQUELADO</label><input type="text" placeholder="Nombre / firma"></div>
+              </div>
+              <div class="fr c3">
+                <div class="fg"><label><input type="checkbox"> Flexómetro</label></div>
+                <div class="fg"><label><input type="checkbox"> Calibrador Vernier</label></div>
+                <div class="fg"><label><input type="checkbox"> Micrómetro</label></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc">
+            <div class="fc-hdr"><div class="fc-title">OBSERVACIONES Y VEREDICTO</div></div>
+            <div class="fc-body">
+              <div class="fg"><textarea placeholder="Observaciones del inspector…"></textarea></div>
+              <div class="vbar">
+                <span>¿El lote cumple para Liberación 3 (Galvanizado / Pintura y Ensamble)?</span>
+                <label><input type="checkbox"> Aprobar → Lib-3</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- MAPA BOTONES: Acciones Lib-2 -->
+          <div class="abar">
+            <button class="btn btn-ghost" id="btn-lib2-back-orden" onclick="go('orden')"><span class="icon-arrow-left" aria-hidden="true"></span> Regresar a Orden</button>
+            <button class="btn btn-sec" id="btn-lib2-pdf"><span class="icon-file" aria-hidden="true"></span> Generar PDF</button>
+            <button class="btn btn-pri" id="btn-lib2-save" onclick="saveLib2()"><span class="icon-download" aria-hidden="true"></span> Guardar Lib-2</button>
+            <button class="btn btn-green" id="btn-lib2-next-lib3" onclick="go('lib3')"><span class="icon-arrow-right" aria-hidden="true"></span> Continuar a Lib-3</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="ic">
+            <div class="ic-hdr">FLUJO DE FABRICACIÓN</div>
+            <div class="ic-body">
+              <div class="steps">
+                <div class="si"><div class="sc2 done">✓</div><div class="si-info"><div class="si-name">Orden de Fabricación</div><div class="si-date">Generada</div></div></div>
+                <div class="si"><div class="sc2 cur">2</div><div class="si-info"><div class="si-name">Lib-2 · Soldadura y Métrica</div><div class="si-date">En proceso — actual</div></div></div>
+                <div class="si"><div class="sc2 pend">3</div><div class="si-info"><div class="si-name">Lib-3 · Ensamble Final</div><div class="si-date">Pendiente</div></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="ic">
+            <div class="ic-hdr">CRITERIOS TOTALES</div>
+            <div class="ic-body">
+              <div class="ir"><span class="ik">Soldadura</span><span class="iv">5 criterios</span></div>
+              <div class="ir"><span class="ik">Métrica</span><span class="iv">4 criterios</span></div>
+              <div class="ir"><span class="ik">Forma</span><span class="iv">FIG02-02</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════ LIB-3: ENSAMBLE ════════════ -->

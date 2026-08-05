@@ -1,0 +1,91 @@
+    <!-- Vista: Liberación 3 para recubrimiento y ensamble final -->
+    <div class="view" id="view-lib3">
+
+      <!-- Captura y validación final del proceso -->
+      <div class="fl">
+        <div>
+          <div class="fc">
+            <div class="fc-hdr">
+              <div class="fc-title">CONTROL DE LIBERACIÓN 3 · RECUBRIMIENTO Y ENSAMBLE</div>
+              <div class="fc-badge">FIG02-03</div>
+              <div class="fc-tag prod">PASO 3 DE 3</div>
+            </div>
+            <div class="fc-body">
+              <div class="fr c2">
+                <div class="fg"><label>Orden de Fabricación</label><select><option>510</option><option>508</option></select></div>
+                <div class="fg"><label>Folio</label><input type="text" value="224" readonly></div>
+              </div>
+              <div class="fr c2">
+                <div class="fg"><label>Producto</label><input type="text" placeholder="Seguro de Escalera Marina"></div>
+                <div class="fg"><label>Clave</label><input type="text" placeholder="185"></div>
+              </div>
+              <div class="fr c4">
+                <div class="fg"><label>Total a Fabricar</label><input type="number" placeholder="500"></div>
+                <div class="fg"><label>Total Fabricadas</label><input type="number" placeholder="616"></div>
+                <div class="fg"><label>Piezas Muestreo</label><input type="number" placeholder="32"></div>
+                <div class="fg"><label>Nivel Inspección</label><select><option>Normal</option><option>Riguroso</option><option>Reducido</option></select></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc"><div class="fc-hdr"><div class="fc-title">CRITERIOS – RECUBRIMIENTO (GALVANIZADO / PINTURA)</div></div><div id="c-recub"></div></div>
+          <div class="fc"><div class="fc-hdr"><div class="fc-title">CRITERIOS – ENSAMBLE</div></div><div id="c-ens"></div></div>
+
+          <div class="fc">
+            <div class="fc-hdr"><div class="fc-title">FIRMAS E INSTRUMENTOS</div></div>
+            <div class="fc-body">
+              <div class="fr c3">
+                <div class="fg"><label>Firma ENSAMBLE</label><input type="text" placeholder="Nombre / firma"></div>
+                <div class="fg"><label>Firma LIMPIEZA</label><input type="text" placeholder="Nombre / firma"></div>
+                <div class="fg"><label>Firma TROQUELADO</label><input type="text" placeholder="Nombre / firma"></div>
+              </div>
+              <div class="fr c3">
+                <div class="fg"><label><input type="checkbox"> Medidor de Espesor</label></div>
+                <div class="fg"><label><input type="checkbox"> Calibrador Vernier</label></div>
+                <div class="fg"><label><input type="checkbox"> Micrómetro</label></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc">
+            <div class="fc-hdr"><div class="fc-title">APROBACIÓN FINAL</div></div>
+            <div class="fc-body">
+              <div class="fg"><textarea placeholder="Observaciones finales…"></textarea></div>
+              <div class="fr c1 fr-spaced-top"><div class="fg"><label>Revisó / Aprobó</label><input type="text" value="Ing. Alvarez Cerecedo Johan Jafet"></div></div>
+              <div class="fnote">REVISIÓN 03 &nbsp;|&nbsp; EMITE: INGENIERÍA &nbsp;|&nbsp; REVISA: COORD. CALIDAD &nbsp;|&nbsp; APRUEBA: ALTA DIRECCIÓN</div>
+            </div>
+          </div>
+
+          <!-- MAPA BOTONES: Acciones Lib-3 -->
+          <div class="abar">
+            <button class="btn btn-ghost" id="btn-lib3-back-lib2" onclick="go('lib2')"><span class="icon-arrow-left" aria-hidden="true"></span> Regresar a Lib-2</button>
+            <button class="btn btn-sec" id="btn-lib3-pdf"><span class="icon-file" aria-hidden="true"></span> Generar PDF</button>
+            <button class="btn btn-pri" id="btn-lib3-save" onclick="saveLib3()"><span class="icon-download" aria-hidden="true"></span> Guardar Lib-3</button>
+            <button class="btn btn-green" id="btn-lib3-finish" onclick="go('dashboard')"><span class="icon-success" aria-hidden="true"></span> Finalizar y volver al Dashboard</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="ic">
+            <div class="ic-hdr">FLUJO DE FABRICACIÓN</div>
+            <div class="ic-body">
+              <div class="steps">
+                <div class="si"><div class="sc2 done">✓</div><div class="si-info"><div class="si-name">Orden de Fabricación</div><div class="si-date">Generada</div></div></div>
+                <div class="si"><div class="sc2 done">✓</div><div class="si-info"><div class="si-name">Lib-2 · Soldadura y Métrica</div><div class="si-date">Aprobada</div></div></div>
+                <div class="si"><div class="sc2 cur">3</div><div class="si-info"><div class="si-name">Lib-3 · Ensamble Final</div><div class="si-date">En proceso — actual</div></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="ic">
+            <div class="ic-hdr">REFERENCIA</div>
+            <div class="ic-body">
+              <div class="ir"><span class="ik">Forma</span><span class="iv">FIG02-03</span></div>
+              <div class="ir"><span class="ik">Revisión</span><span class="iv">03</span></div>
+              <div class="ir"><span class="ik">Estado</span><span class="iv green">Última etapa</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════ REGISTROS ════════════ -->
